@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apna Ghar - Apply</title>
+  <link rel="stylesheet" href="responsive.css">
+
+  <!-- Font + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(120deg, #fff8f0 0%, #ffe4c4 100%);
+      color: #3b2a1a;
+      box-sizing: border-box;
+      padding-top: 84px;
+    }
+
+    /* Navigation / header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.98), rgba(255, 248, 240, 0.95));
+      border-bottom: 1px solid rgba(196, 150, 112, 0.12);
+      z-index: 1000;
+      border-radius: 0 0 8px 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .site-header .logo {
+      font-weight: 700;
+      color: #b1532b;
+      text-decoration: none;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .site-header nav a {
+      color: #3b2a1a;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .site-header nav a:hover {
+      background: #fff0e6;
+      color: #a0522d;
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: rgba(255, 248, 240, 0.95);
+      padding: 32px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .container:hover {
+      box-shadow: 0 12px 40px rgba(176, 83, 43, 0.18);
+      border-color: #ffd7b5;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-header h2 {
+      font-size: 28px;
+      color: #2c2c2c;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+    }
+
+    .form-header p {
+      color: #555;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .role-selection {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .role-selection label {
+      position: relative;
+    }
+
+    .role-selection input[type="radio"] {
+      display: none;
+    }
+
+    .role-card {
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      width: 140px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: block;
+    }
+
+    input[type="radio"]:checked+.role-card {
+      border-color: #b1532b;
+      box-shadow: 0 4px 12px rgba(177, 83, 43, 0.2);
+      background: #fff0e6;
+    }
+
+    .role-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 2px solid #f0f0f0;
+    }
+
+    .role-title {
+      font-weight: 700;
+      color: #3b2a1a;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #b1532b;
+      box-shadow: 0 0 8px rgba(177, 83, 43, 0.2);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: #b1532b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #8b3e21;
+    }
+
+    .success-message {
+      color: #2e7d32;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 95%;
+        padding: 20px 15px;
+      }
+
+      .role-selection {
+        gap: 10px;
+      }
+
+      .role-card {
+        width: 120px;
+        padding: 10px;
+      }
+
+      .role-avatar {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Apna Ghar</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="login.html">Login</a>
+      <a href="browse_pg.html">Browse PG</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="form-header">
+      <h2>Create an Account</h2>
+      <p>Join Apna Ghar to find your perfect stay or list your property</p>
+    </div>
+
+    <form action="#" method="post" onsubmit="return false;">
+
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email ID</label>
+        <input type="email" id="email" name="email" required placeholder="john@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+      </div>
+
+      <div style="display: flex; gap: 15px; margin-bottom: 18px;">
+        <div style="flex: 1;">
+          <label for="gender"
+            style="display:block; margin-bottom:8px; font-weight:600; color:#444; font-size:14px;">Gender</label>
+          <select id="gender" name="gender" required
+            style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:15px; outline:none; font-family:inherit;">
+            <option value="">--Select--</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div style="flex: 1;">
+          <label for="pg-type"
+            style="display:block; margin-bottom:8px; font-weight:600; color:#444; font-size:14px;">Preferred PG
+            Type</label>
+          <select id="pg-type" name="pg-type" required
+            style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:15px; outline:none; font-family:inherit;">
+            <option value="">--Select--</option>
+            <option value="single">Single Room</option>
+            <option value="shared">Shared Room</option>
+            <option value="with-food">With Food</option>
+            <option value="without-food">Without Food</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Preferred Location</label>
+        <input type="text" id="location" name="location" placeholder="Enter city/area">
+      </div>
+
+      <div class="form-group">
+        <label for="movein">Expected Move-in Date</label>
+        <input type="date" id="movein" name="movein">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Requirements</label>
+        <textarea id="message" name="message" rows="3" placeholder="Any specific needs..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Application</button>
+    </form>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+
+</html>

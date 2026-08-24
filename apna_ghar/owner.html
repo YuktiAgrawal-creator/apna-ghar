@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apna Ghar - Owner Dashboard</title>
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f7f8fc;
+      color: #333;
+    }
+
+    header {
+
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      width: 97%;
+      background: brown;
+
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 17px;
+      padding: 6px 16px;
+      border-radius: 8px;
+      transition: 0.3s, color 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 8px rgba(176, 83, 43, 0.04);
+    }
+
+    nav a:hover {
+      background: #fff0e6;
+      color: #a0522d;
+      box-shadow: 0 4px 12px rgba(176, 83, 43, 0.10);
+    }
+
+    .owner-info {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .owner-details h2 {
+      margin: 0 0 10px;
+      color: #004aad;
+    }
+
+    .dashboard {
+      padding: 20px;
+    }
+
+    .dashboard h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .pg-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pg-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .pg-details {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .pg-card h3 {
+      margin: 0 0 10px;
+      color: #004aad;
+    }
+
+    .pg-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .pg-image {
+      width: 150px;
+      height: 100px;
+      background: #eee;
+      border-radius: 8px;
+      margin-left: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .actions {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .view {
+      background: brown;
+      color: white;
+    }
+
+    .edit {
+      background: brown;
+      color: white;
+    }
+
+    .remove {
+      background: brown;
+      color: white;
+    }
+
+    /* ...existing code... */
+
+
+
+    @media (max-width:1200px) {
+
+      .card img,
+      .listing img {
+        width: 180px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width:900px) {
+      header {
+        padding: 14px 0;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card img,
+      .listing img {
+        width: 100%;
+        height: 200px;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+      }
+
+      .search-box input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width:600px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .card img {
+        height: 160px;
+      }
+
+      .hero h1 {
+        white-space: normal;
+        font-size: 28px;
+        border-right: 0;
+        animation: none;
+      }
+
+      form .row {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width:400px) {
+      .card img {
+        height: 140px;
+      }
+
+      header h1,
+      header h2 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Apna Ghar - Owner Dashboard</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#">My Applications</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <div class="owner-info">
+    <img src="owner_avatar.png" alt="Owner Profile" class="profile-pic">
+    <div class="owner-details">
+      <h2>Owner Details</h2>
+      <p><strong>Name:</strong> Ramesh Verma</p>
+      <p><strong>Email:</strong> ramesh.verma@example.com</p>
+      <p><strong>Phone:</strong> +91 9876543210</p>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <h2>My PG Listings</h2>
+    <div id="pgList">
+      <!-- PG Listings will be inserted here -->
+    </div>
+  </div>
+
+  <script>
+    let pgListings = [
+      { id: 1, name: "Riddhima PG", location: "Near SKIT College, JDA Colony, Jagatpura, Jaipur, Rajasthan ", beds: 10, applications: 5 },
+      { id: 2, name: "Jiya-Siya Girls PG", location: "House No 68, near SKIT College, Shri Ram Vihar, Jagatpura, Jaipur, Rajasthan 302017", beds: 8, applications: 3 },
+      { id: 3, name: "Shree Girls PG", location: "Gali no.6, Skit College Rd, Mahadev Nagar, Jaipur, Rajasthan ", beds: 12, applications: 7 }
+    ];
+
+    function renderPGs() {
+      const list = document.getElementById("pgList");
+      list.innerHTML = "";
+      if (pgListings.length === 0) {
+        list.innerHTML = "<p>You have not listed any PG yet.</p>";
+        return;
+      }
+      pgListings.forEach(pg => {
+        const card = document.createElement("div");
+        card.className = "pg-card";
+        card.innerHTML = `
+          <div class="pg-details">
+            <h3>${pg.name}</h3>
+            <p><strong>Location:</strong> ${pg.location}</p>
+            <p><strong>Beds Available:</strong> ${pg.beds}</p>
+            <p><strong>Applications Received:</strong> ${pg.applications}</p>
+            <div class="actions">
+              <button class="view">View Applications</button>
+              <button class="edit">Edit Details</button>
+              <button class="remove" onclick="removePG(${pg.id})">Remove PG</button>
+            </div>
+          </div>
+          <div class="pg-image">PG Image</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function removePG(id) {
+      pgListings = pgListings.filter(pg => pg.id !== id);
+      renderPGs();
+      alert("PG has been removed.");
+    }
+
+    renderPGs();
+  </script>
+</body>
+
+</html>

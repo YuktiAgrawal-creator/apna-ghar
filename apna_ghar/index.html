@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apna Ghar</title>
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      color: #3b2a1a;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(255, 248, 240, 0.9);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2c2c2c;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #2c2c2c;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #a0522d;
+    }
+    @keyframes typewriter{
+   0% { width: 0; }
+    80% { width: 20ch; }
+    85% { width: 20ch; }
+    90% { width: 20ch; border-right: 3px solid #2c2c2c; }
+    92% { width: 20ch; border-right: 0px solid transparent; }
+    100% { width: 0; border-right: 0px solid transparent; }
+  }
+
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #2c2c2c; }
+
+}
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding-top: 140px;
+      background: url("https://www.thespruce.com/thmb/GtlHim5EsWERYoVi62TnWpu6JTA=/5472x3648/filters:fill(auto,1)/GettyImages-9261821821-5c69c1b7c9e77c0001675a49.jpg") no-repeat center center/cover;
+    }
+
+   .hero h1 {
+  font-size: 45px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #2c2c2c;
+  width: 0;
+  animation: typewriter 3s steps(20, end) infinite;
+}
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #444;
+    }
+  
+    .hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-box input {
+      width: 280px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px 0 0 5px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 12px 20px;
+      border: none;
+      background-color: #b1532b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background-color: #8b3e21;
+    }
+
+@media (max-width: 1200px) {
+  header { padding: 18px 30px; }
+  .hero h1 { font-size: 38px; }
+  .hero p { font-size: 16px; }
+  .search-box input { width: 220px; }
+}
+
+@media (max-width: 900px) {
+  header { padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
+  header h2 { font-size: 20px; }
+  .hero { padding-top: 110px; min-height: 70vh; }
+  .hero h1 { font-size: 34px; }
+  .hero p { font-size: 15px; padding: 0 12px; }
+  .search-box input { width: 200px; }
+  .search-box { padding: 0 10px; }
+  .hero img { object-position: center top; }
+}
+
+@media (max-width: 600px) {
+  header { padding: 12px 12px; }
+  header h2 { font-size: 18px; }
+  .hero { padding-top: 90px; min-height: 60vh; }
+  /* Allow heading to wrap on very small screens (disable nowrap for accessibility) */
+  .hero h1 {
+    white-space: normal;
+    font-size: 26px;
+    border-right: 0; /* remove typewriter cursor on tiny screens */
+    overflow: visible;
+    width: auto;
+    animation: none;
+  }
+  .hero p { font-size: 14px; margin: 12px 10px; }
+  .search-box { flex-direction: column; gap: 10px; align-items: center; padding: 0 12px; }
+  .search-box input, .search-box button { width: 100%; max-width: 420px; }
+  .hero img { height: 50vh; width: 100vw; object-fit: cover; }
+}
+
+@media (max-width: 400px) {
+  header h2 { font-size: 16px; }
+  .hero p { font-size: 13px; }
+  .hero img { height: 45vh; }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Apna Ghar</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="register.html">Registration</a>
+      <a href="login.html">Login</a>
+      <a href="browse_pg.html">Browse PG</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="https://www.thespruce.com/thmb/GtlHim5EsWERYoVi62TnWpu6JTA=/5472x3648/filters:fill(auto,1)/GettyImages-9261821821-5c69c1b7c9e77c0001675a49.jpg", alt="" id="image">
+    <h1 >Find Your Perfect PG</h1>
+    <p>Discover comfortable and affordable living spaces near your college</p>
+    <div class="search-box">
+      <input type="text" placeholder="Search PGs">
+      <button>Search</button>
+    </div>
+  </section>
+
+  <script src="home.js"></script>
+</body>
+</html>
